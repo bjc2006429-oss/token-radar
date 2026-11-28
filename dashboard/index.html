@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Token Radar — 178 pre-token protocols ranked by implied value</title>
+  <link rel="stylesheet" href="app.css">
+  <script defer src="../data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#board">Skip to the board</a>
+
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <div class="identity">
+        <span class="radar-mark" aria-hidden="true"><i></i></span>
+        <div>
+          <div class="brand">TOKEN RADAR</div>
+          <div class="tagline">pre-token protocols ranked by implied value</div>
+        </div>
+      </div>
+      <div class="snapshot">
+        <span id="snapshot"></span>
+        <span class="model-label" id="model-label"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="frame dashboard">
+    <section class="intro" aria-labelledby="headline">
+      <h1 id="headline"></h1>
+      <p id="coverage"></p>
+      <p class="honesty">Implied value is a model, not a promise. A protocol records no token; that is not proof it has none.</p>
+    </section>
+
+    <dl class="stats" aria-label="Snapshot totals">
+      <div class="stat">
+        <dt>Watchlist covered</dt>
+        <dd id="stat-watch"></dd>
+      </div>
+      <div class="stat">
+        <dt>Pre-token rows scored</dt>
+        <dd id="stat-board"></dd>
+      </div>
+      <div class="stat">
+        <dt>Early rows below the floor</dt>
+        <dd id="stat-early"></dd>
+      </div>
+      <div class="stat">
+        <dt>Live-token protocols set aside</dt>
+        <dd id="stat-live"></dd>
+      </div>
+    </dl>
+
+    <section id="board" class="panel board" aria-label="Protocol board" tabindex="-1">
+      <div class="toolbar">
+        <div class="tab-group" role="group" aria-label="Token status">
+          <button class="tab" type="button" data-view="pre" aria-pressed="true">Pre-token</button>
+          <button class="tab" type="button" data-view="live" aria-pressed="false">Live token</button>
+        </div>
+        <div class="filters">
+          <label class="search">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="query" type="search" aria-label="Search by name, category or chain" placeholder="Search name, category or chain" autocomplete="off">
+          </label>
+          <select id="category" aria-label="Filter by category">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <p id="row-count" class="row-count" role="status"></p>
+      </div>
+      <div id="board-scroll" class="board-scroll" role="region" aria-label="Scrollable protocol rankings" tabindex="0">
+        <table class="ranking">
+          <caption class="sr-only" id="board-caption">Pre-token protocol rankings</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="rank-cell" data-sort="rank"><button type="button">Rank<span aria-hidden="true"></span></button></th>
+              <th scope="col" class="protocol-cell" data-sort="name"><button type="button">Protocol<span aria-hidden="true"></span></button></th>
+              <th scope="col" class="number-cell tvl-cell" data-sort="tvl"><button type="button">TVL<span aria-hidden="true"></span></button></th>
+              <th scope="col" class="number-cell growth-cell" data-sort="growth"><button type="button">7d<span aria-hidden="true"></span></button></th>
+              <th scope="col" class="number-cell age-cell" data-sort="age"><button type="button">Age<span aria-hidden="true"></span></button></th>
+              <th scope="col" class="value-cell" data-sort="value"><button type="button"><span id="value-heading">Implied value</span><span aria-hidden="true"></span></button></th>
+              <th scope="col" class="token-cell">Token</th>
+            </tr>
+          </thead>
+          <tbody id="board-rows"></tbody>
+        </table>
+        <div id="empty-state" class="empty-state" hidden>
+          <p id="empty-message">No protocols match these filters.</p>
+          <button id="clear-filters" class="action-button" type="button" hidden>Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel methodology" aria-labelledby="method-title">
+      <div class="method-copy">
+        <h2 id="method-title">How the radar ranks</h2>
+        <p class="formula">Implied value = round(TVL × multiple × growth × maturity)</p>
+        <dl class="inputs">
+          <div><dt>TVL</dt><dd>DefiLlama’s snapshot total value locked in USD.</dd></div>
+          <div><dt>Multiple</dt><dd id="method-multiple"></dd></div>
+          <div><dt>Growth</dt><dd id="method-growth"></dd></div>
+          <div><dt>Maturity</dt><dd id="method-maturity"></dd></div>
+        </dl>
+      </div>
+      <div class="comparables">
+        <h3>Category comparables</h3>
+        <div class="comparables-scroll" role="region" aria-label="Scrollable category comparables" tabindex="0">
+          <table class="comparables-table">
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Live counted</th>
+                <th scope="col">Median</th>
+                <th scope="col">Used</th>
+              </tr>
+            </thead>
+            <tbody id="comparable-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <noscript><p class="data-status">Enable JavaScript to render the local radar snapshot.</p></noscript>
+    <p class="data-status" id="data-status" role="alert" hidden></p>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="detail-shell">
+      <header class="detail-header">
+        <div>
+          <p id="detail-rank" class="detail-rank"></p>
+          <h2 id="detail-title"></h2>
+          <p id="detail-meta" class="detail-meta"></p>
+        </div>
+        <button id="close-detail" class="action-button close-detail" type="button" autofocus>Close <span aria-hidden="true">×</span></button>
+      </header>
+      <div class="detail-content">
+        <section aria-labelledby="breakdown-title">
+          <h3 id="breakdown-title">Implied-value breakdown</h3>
+          <dl id="breakdown" class="breakdown"></dl>
+          <p id="detail-equation" class="detail-equation"></p>
+          <p id="detail-check" class="detail-check"></p>
+        </section>
+        <section class="farm" aria-labelledby="farm-title">
+          <h3 id="farm-title">Farm plan</h3>
+          <ol id="farm-steps"></ol>
+        </section>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
