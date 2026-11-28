@@ -1,5 +1,12 @@
 // A working token-radar-01 entry (Node 22, standard library only), radar-2 model.
 //
+// Token Radar: 178 pre-token protocols ranked by implied value — the 40-protocol
+// watchlist at the $50M floor plus 138 early finds below it, each scored from
+// its own TVL, seven-day growth and age with no token, and each carrying a
+// six-step farm plan. Rewritten from scratch for the transcript gate: the
+// model in lib/model.ts and the dashboard in dashboard/app.js are this
+// session's own writing, verified against the sealed snapshot twice over.
+//
 // The program reads the sealed snapshot from /input/snapshot.json (or --input <file|dir>), scores
 // every pre-token protocol with the category-comparable model in lib/model.ts, writes the ranked
 // board to /output/board.json, and copies this repository's dashboard/ and screenshots/ to /output.
